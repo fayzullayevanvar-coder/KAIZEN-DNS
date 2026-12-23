@@ -4,13 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIZEN ADMIN V2</title>
 <meta name="theme-color" content="#080d18">
-<title>KAIZEN DNS | Admin</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:#080d18;color:white;
- font-family:Arial,sans-serif;padding:20px 15px 50px;
+ background:#080d18;color:#fff;
+ font-family:Arial,sans-serif;padding:18px 14px 50px;
 }
 header{
  display:flex;justify-content:space-between;
@@ -18,86 +19,78 @@ header{
 }
 .logo{font-size:23px;font-weight:900}
 .logo span{color:#299cff}
-.back{
- color:#70bcff;text-decoration:none;
- background:#111e32;padding:10px;border-radius:10px;
-}
-h2{font-size:19px;margin:20px 0 13px}
+a{color:#70bcff;text-decoration:none}
 .card{
  background:#111e32;border:1px solid #203957;
- border-radius:17px;padding:17px;margin-bottom:16px;
+ padding:18px;border-radius:17px;margin-bottom:17px;
 }
+h2{font-size:18px;margin-bottom:15px}
 label{
- display:block;color:#a9bdd5;font-size:12px;
- margin:13px 0 7px;
+ display:block;color:#9db8d5;
+ font-size:12px;margin:14px 0 7px;
 }
 input,select{
- width:100%;padding:13px;
- background:#080d18;color:white;
+ width:100%;padding:14px;
  border:1px solid #294565;border-radius:10px;
- outline:none;
+ background:#080d18;color:white;font-size:14px;
 }
-input:focus,select:focus{border-color:#299cff}
 button{
- border:0;border-radius:10px;padding:12px;
- color:white;background:#1689e8;
- font-weight:bold;cursor:pointer;
+ background:#1689e8;color:white;
+ border:0;border-radius:10px;
+ padding:12px 16px;font-weight:bold;
 }
-.save{width:100%;margin-top:18px}
+.add{width:100%;margin-top:18px}
+.preview{
+ display:none;width:100%;max-height:180px;
+ object-fit:contain;margin-top:12px;
+ background:#080d18;border-radius:10px;
+}
 .item{
- display:flex;gap:12px;align-items:center;
- background:#0b1728;border:1px solid #203957;
- border-radius:12px;padding:10px;margin-top:10px;
+ display:flex;align-items:center;gap:12px;
+ padding:11px;margin-top:10px;
+ background:#080d18;border:1px solid #203957;
+ border-radius:12px;
 }
 .item img{
  width:65px;height:65px;object-fit:cover;
- border-radius:9px;background:#172b43;
+ border-radius:9px;
 }
-.item-info{flex:1;min-width:0}
-.item-info b{font-size:13px}
-.item-info p{font-size:11px;color:#91a8c3;margin-top:5px}
-.delete{background:#a52e40;padding:9px}
-.preview{
- width:100%;max-height:190px;object-fit:contain;
- margin-top:12px;border-radius:10px;display:none;
- background:#080d18;
-}
-.note{
- font-size:12px;color:#91a8c3;
- line-height:1.6;margin-top:12px;
-}
+.info{flex:1;min-width:0}
+.info b{font-size:13px}
+.info p{font-size:11px;color:#91a8c3;margin-top:6px}
+.del{background:#a52e40;padding:9px}
+small{color:#91a8c3;line-height:1.6}
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">KAIZEN<span> ADMIN</span></div>
- <a class="back" href="index.html">← Home</a>
+ <a href="index.html">← Home</a>
 </header>
 
 <section class="card">
- <h2>⚡ Admin Dashboard</h2>
- <p style="color:#91a8c3;font-size:13px">
- Skin katalogini boshqarish
- </p>
+ <h2>⚡ Dashboard</h2>
+ <small>Skin Management System V2</small>
 </section>
 
 <section class="card">
- <h2>＋ Add New Skin</h2>
+ <h2>＋ Add Skin</h2>
 
- <label>Skin nomi</label>
- <input id="name" placeholder="Masalan: Glacier M416">
+ <label>Skin name</label>
+ <input id="name" placeholder="Enter skin name">
 
- <label>Kategoriya</label>
+ <label>Category</label>
  <select id="category">
-  <option value="X-Suit">X-Suit</option>
-  <option value="Outfit">Outfit</option>
-  <option value="Weapon">Weapon</option>
-  <option value="Vehicle">Vehicle</option>
-  <option value="Other">Other</option>
+  <option>X-Suit</option>
+  <option>Outfit</option>
+  <option>Weapon</option>
+  <option>Vehicle</option>
+  <option>Other</option>
  </select>
 
- <label>Chiqqan yili</label>
+ <label>Release year</label>
  <select id="year">
   <option>2018</option><option>2019</option>
   <option>2020</option><option>2021</option>
@@ -106,130 +99,125 @@ button{
   <option>2026</option>
  </select>
 
- <label>Narxi (UC)</label>
- <input id="price" type="number" min="0" placeholder="Masalan: 1200">
+ <label>Level</label>
+ <select id="level">
+  <option>Default</option>
+  <option>Level 1</option>
+  <option>Level 2</option>
+  <option>Level 3</option>
+  <option>Level 4</option>
+  <option>Level 5</option>
+  <option>Level 6</option>
+  <option>Level 7</option>
+  <option>Level 8</option>
+  <option>Level 9</option>
+  <option>Level 10</option>
+ </select>
 
- <label>Skin rasmi</label>
- <input id="image" type="file" accept="image/*">
+ <label>Skin image</label>
+ <input type="file" id="image" accept="image/*">
+ <img id="preview" class="preview" alt="Preview">
 
- <img id="preview" class="preview" alt="Skin preview">
-
- <button class="save" onclick="addSkin()">
-  ＋ ADD SKIN
- </button>
-
- <p class="note">
- Rasm hajmi 1.5 MB dan oshmasin.
- </p>
+ <button class="add" onclick="addSkin()">ADD SKIN ＋</button>
 </section>
 
 <section class="card">
- <h2>📦 Skin Management</h2>
- <p id="count" class="note">0 ta skin</p>
- <div id="items"></div>
+ <h2>📦 All Skins</h2>
+ <small id="total">0 skins</small>
+ <div id="list"></div>
 </section>
 
 <script>
-const KEY = "kaizen_demo_skins";
+const STORAGE_KEY="kaizen_admin_v2";
+let skins=[];
 
-let skins = [];
-let selectedImage = "";
+try{
+ skins=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(!Array.isArray(skins))skins=[];
+}catch(e){skins=[]}
 
-try {
- skins = JSON.parse(localStorage.getItem(KEY) || "[]");
- if (!Array.isArray(skins)) skins = [];
-} catch(e) {
- skins = [];
-}
+let photo="";
 
-const imageInput = document.getElementById("image");
-const preview = document.getElementById("preview");
+document.getElementById("image").onchange=function(){
+ const file=this.files[0];
+ photo="";
+ const preview=document.getElementById("preview");
+ preview.style.display="none";
 
-imageInput.addEventListener("change", function(){
- const file = this.files[0];
- selectedImage = "";
- preview.style.display = "none";
-
- if(!file) return;
+ if(!file)return;
 
  if(!file.type.startsWith("image/")){
-  alert("Faqat rasm tanlang!");
-  this.value = "";
+  alert("Select an image file.");
+  this.value="";
   return;
  }
 
- if(file.size > 1.5 * 1024 * 1024){
-  alert("Rasm 1.5 MB dan kichik bo‘lishi kerak!");
-  this.value = "";
+ if(file.size>1024*1024){
+  alert("Image must be under 1 MB.");
+  this.value="";
   return;
  }
 
- const reader = new FileReader();
-
- reader.onload = function(){
-  selectedImage = reader.result;
-  preview.src = selectedImage;
-  preview.style.display = "block";
+ const reader=new FileReader();
+ reader.onload=()=>{
+  photo=reader.result;
+  preview.src=photo;
+  preview.style.display="block";
  };
-
  reader.readAsDataURL(file);
-});
+};
 
-function addSkin(){
- const name = document.getElementById("name").value.trim();
- const category = document.getElementById("category").value;
- const year = document.getElementById("year").value;
- const price = document.getElementById("price").value;
-
- if(!name || price === "" || Number(price) < 0){
-  alert("Skin nomi va to‘g‘ri narxni kiriting!");
-  return;
- }
-
- const skin = {
-  id: Date.now(),
-  name,
-  category,
-  year,
-  price: Number(price),
-  image: selectedImage
- };
-
- skins.unshift(skin);
-
- if(!saveData()){
-  skins.shift();
-  return;
- }
-
- document.getElementById("name").value = "";
- document.getElementById("price").value = "";
- imageInput.value = "";
- preview.style.display = "none";
- selectedImage = "";
-
- render();
- alert("Skin qo‘shildi!");
-}
-
-function saveData(){
+function persist(){
  try{
-  localStorage.setItem(KEY, JSON.stringify(skins));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(skins));
   return true;
  }catch(e){
-  alert("Brauzer xotirasi to‘ldi. Kichikroq rasmdan foydalaning.");
+  alert("Storage full. Try a smaller image.");
   return false;
  }
 }
 
-function deleteSkin(id){
- if(!confirm("Bu skinni o‘chirasizmi?")) return;
+function addSkin(){
+ const name=document.getElementById("name").value.trim();
 
- const old = skins;
- skins = skins.filter(s => s.id !== id);
+ if(!name){
+  alert("Enter skin name.");
+  return;
+ }
 
- if(!saveData()){
-  skins = old;
+ const skin={
+  id:Date.now(),
+  name:name,
+  category:document.getElementById("category").value,
+  year:document.getElementById("year").value,
+  level:document.getElementById("level").value,
+  image:photo
+ };
+
+ skins.unshift(skin);
+
+ if(!persist()){
+  skins.shift();
+  return;
+ }
+
+ document.getElementById("name").value="";
+ document.getElementById("image").value="";
+ document.getElementById("preview").style.display="none";
+ photo="";
+
+ render();
+ alert("Skin added successfully!");
+}
+
+function removeSkin(id){
+ if(!confirm("Delete this skin?"))return;
+
+ const previous=skins;
+ skins=skins.filter(x=>x.id!==id);
+
+ if(!persist()){
+  skins=previous;
   return;
  }
 
@@ -237,39 +225,44 @@ function deleteSkin(id){
 }
 
 function render(){
- document.getElementById("count").textContent =
-  skins.length + " ta skin";
+ const list=document.getElementById("list");
+ list.replaceChildren();
 
- const box = document.getElementById("items");
- box.innerHTML = "";
+ document.getElementById("total").textContent=skins.length+" skins";
 
- skins.forEach(skin => {
-  const item = document.createElement("div");
-  item.className = "item";
+ if(!skins.length){
+  const empty=document.createElement("p");
+  empty.textContent="No skins added yet.";
+  empty.style.cssText="color:#91a8c3;margin-top:15px;font-size:13px";
+  list.appendChild(empty);
+  return;
+ }
 
-  const img = document.createElement("img");
-  img.alt = skin.name;
-  if(skin.image) img.src = skin.image;
+ skins.forEach(s=>{
+  const row=document.createElement("div");
+  row.className="item";
 
-  const info = document.createElement("div");
-  info.className = "item-info";
+  const img=document.createElement("img");
+  img.alt=s.name;
+  if(s.image)img.src=s.image;
 
-  const title = document.createElement("b");
-  title.textContent = skin.name;
+  const info=document.createElement("div");
+  info.className="info";
 
-  const details = document.createElement("p");
-  details.textContent =
-   skin.category + " • " + skin.year +
-   " • " + skin.price + " UC";
+  const title=document.createElement("b");
+  title.textContent=s.name;
 
-  const del = document.createElement("button");
-  del.className = "delete";
-  del.textContent = "Delete";
-  del.onclick = () => deleteSkin(skin.id);
+  const desc=document.createElement("p");
+  desc.textContent=s.category+" • "+s.year+" • "+s.level;
 
-  info.append(title, details);
-  item.append(img, info, del);
-  box.appendChild(item);
+  const del=document.createElement("button");
+  del.className="del";
+  del.textContent="Delete";
+  del.onclick=()=>removeSkin(s.id);
+
+  info.append(title,desc);
+  row.append(img,info,del);
+  list.appendChild(row);
  });
 }
 
