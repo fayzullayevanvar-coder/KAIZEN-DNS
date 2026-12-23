@@ -4,126 +4,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>KAIZEN DNS | Premium Catalog</title>
+<title>KAIZEN DNS — Skin Catalog</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070c16;color:white;font-family:Arial,sans-serif;padding:18px 15px 90px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.logo{font-size:23px;font-weight:900}
-.logo span{color:#269fff}
-a{color:#50b3ff;text-decoration:none}
-h1{font-size:25px;margin-bottom:7px}
-.muted{color:#8fa6c2;font-size:13px}
-.banner{background:linear-gradient(120deg,#102c4d,#10152b);border:1px solid #1e5d91;border-radius:18px;padding:20px;margin:18px 0}
-.banner strong{color:#42b4ff}
-.search{width:100%;padding:15px;background:#111d2e;border:1px solid #284765;border-radius:12px;color:white;margin:15px 0}
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-.filters button,.years button{border:1px solid #29435f;background:#111d2e;color:#a9c4df;padding:11px 14px;border-radius:10px;white-space:nowrap}
-button.active{background:#087dcc;color:white;border-color:#219fff}
-.years{display:flex;gap:7px;overflow-x:auto;padding:10px 0 17px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#111b2c;border:1px solid #203c5b;border-radius:15px;overflow:hidden}
-.art{height:125px;background:linear-gradient(140deg,#173b61,#111629);display:flex;align-items:center;justify-content:center;font-size:48px}
-.info{padding:12px}
-.info small{color:#51b6ff}
-.info h3{font-size:14px;margin:8px 0}
-.info p{font-size:11px;color:#8da4c0}
-.price{color:#4db5ff;font-weight:bold;font-size:13px}
-.empty{grid-column:1/-1;color:#9eb3cc;text-align:center;padding:30px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#0b1423;border-top:1px solid #203957;display:flex;justify-content:space-around;padding:16px 5px;font-size:12px}
-footer a{color:#a9bdd5}
+body{margin:0;background:#050b18;color:white;font-family:Arial}
+header{padding:20px;background:#09172d;border-bottom:1px solid #087df5}
+.logo{font-size:25px;font-weight:bold;color:#19a5ff}
+main{padding:16px;max-width:1100px;margin:auto}
+h2{margin:22px 0 12px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap}
+button{background:#10294b;color:white;border:1px solid #087df5;padding:12px 17px;border-radius:9px}
+button.active{background:#087df5}
+.info{background:#0b1830;padding:16px;border-radius:13px;margin-top:18px}
+iframe{width:100%;height:75vh;border:1px solid #24518a;border-radius:12px;background:white;margin-top:15px}
+a{color:#53baff}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">KAIZEN <span>DNS</span></div>
-<a href="index.html">⌂ Home</a>
+<div class="logo">👑 KAIZEN DNS</div>
+<small>Cosmetic Skin Collection</small>
 </header>
 
-<h1>Premium Catalog</h1>
-<p class="muted">Discover your favorite collections</p>
-
-<div class="banner">
-<strong>KAIZEN COLLECTION</strong>
-<h2>Explore the Universe</h2>
-<p class="muted">Browse cosmetic items by year and category.</p>
+<main>
+<h2>Skin Catalog</h2>
+<div class="tabs">
+<button class="active" onclick="show('xsuit',this)">X-Suit</button>
+<button onclick="show('outfit',this)">Outfits</button>
 </div>
 
-<input class="search" id="search" placeholder="🔍 Skin nomini qidirish..." oninput="render()">
-
-<h3>Categories</h3>
-<div class="filters" id="filters">
-<button class="active" onclick="setCategory('All',this)">All</button>
-<button onclick="setCategory('X-Suit',this)">X-Suit</button>
-<button onclick="setCategory('Outfit',this)">Outfits</button>
-<button onclick="setCategory('Weapon',this)">Weapons</button>
-<button onclick="setCategory('Vehicle',this)">Vehicles</button>
-<button onclick="setCategory('Other',this)">Other</button>
+<div class="info">
+<h3 id="heading">X-Suit Collection</h3>
+<p>Skin rasmlari va ma'lumotlarini katalogda ko‘rish mumkin.</p>
+<a id="external" href="https://www.madtamizha.com/skins/c/x-suits" target="_blank">
+Katalogni alohida ochish ↗
+</a>
 </div>
 
-<h3>Release Year</h3>
-<div class="years" id="years">
-<button class="active" onclick="setYear('All',this)">All</button>
-<button onclick="setYear('2018',this)">2018</button>
-<button onclick="setYear('2019',this)">2019</button>
-<button onclick="setYear('2020',this)">2020</button>
-<button onclick="setYear('2021',this)">2021</button>
-<button onclick="setYear('2022',this)">2022</button>
-<button onclick="setYear('2023',this)">2023</button>
-<button onclick="setYear('2024',this)">2024</button>
-<button onclick="setYear('2025',this)">2025</button>
-<button onclick="setYear('2026',this)">2026</button>
-</div>
-
-<div class="muted" id="count"></div>
-<div class="grid" id="catalog"></div>
-
-<footer>
-<a href="index.html">⌂ Home</a>
-<a href="catalog.html">▦ Catalog</a>
-<a href="index.html">◈ Profile</a>
-</footer>
+<iframe id="gallery"
+src="https://www.madtamizha.com/skins/c/x-suits"
+title="Skin Gallery">
+</iframe>
+</main>
 
 <script>
-const items=[
-{name:"Sample X-Suit",type:"X-Suit",year:"2024",icon:"👑",price:"1200 UC"},
-{name:"Mythic Outfit",type:"Outfit",year:"2023",icon:"🥷",price:"800 UC"},
-{name:"Legendary Rifle",type:"Weapon",year:"2022",icon:"🔫",price:"500 AG"},
-{name:"Royal Vehicle",type:"Vehicle",year:"2025",icon:"🏎️",price:"900 S"},
-{name:"Shadow Suit",type:"X-Suit",year:"2021",icon:"⚡",price:"1500 UC"},
-{name:"Elite Outfit",type:"Outfit",year:"2020",icon:"🛡️",price:"700 AG"},
-{name:"Dragon Weapon",type:"Weapon",year:"2019",icon:"🐉",price:"600 UC"},
-{name:"Golden Vehicle",type:"Vehicle",year:"2018",icon:"🚘",price:"1000 S"},
-{name:"Parachute Design",type:"Other",year:"2024",icon:"🪂",price:"300 AG"}
-];
-let category="All",year="All";
-function setCategory(v,b){
-category=v;
-document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");render();
+function show(type,button){
+ document.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+
+ const frame=document.getElementById("gallery");
+ const heading=document.getElementById("heading");
+ const link=document.getElementById("external");
+
+ if(type==="xsuit"){
+  frame.src="https://www.madtamizha.com/skins/c/x-suits";
+  heading.textContent="X-Suit Collection";
+  link.href="https://www.madtamizha.com/skins/c/x-suits";
+ }else{
+  frame.src="https://www.madtamizha.com/skins/c/outfits/outfit-sets";
+  heading.textContent="Outfit Collection";
+  link.href="https://www.madtamizha.com/skins/c/outfits/outfit-sets";
+ }
 }
-function setYear(v,b){
-year=v;
-document.querySelectorAll("#years button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");render();
-}
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
-const result=items.filter(x=>(category==="All"||x.type===category)&&(year==="All"||x.year===year)&&x.name.toLowerCase().includes(q));
-document.getElementById("count").textContent=result.length+" ta namuna";
-document.getElementById("catalog").innerHTML=result.length?result.map(x=>`
-<div class="card">
-<div class="art">${x.icon}</div>
-<div class="info">
-<small>${x.type} • ${x.year}</small>
-<h3>${x.name}</h3>
-<p>KAIZEN Collection</p>
-<div class="price">${x.price}</div>
-</div>
-</div>`).join(""):'<div class="empty">Skin topilmadi</div>';
-}
-render();
 </script>
 </body>
 </html>
