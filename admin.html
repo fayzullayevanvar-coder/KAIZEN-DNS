@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>KAIZEN DNS | Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080d18;color:white;
+ font-family:Arial,sans-serif;padding:20px 15px 50px;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:25px;
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#299cff}
+.back{
+ color:#70bcff;text-decoration:none;
+ background:#111e32;padding:10px;border-radius:10px;
+}
+h2{font-size:19px;margin:20px 0 13px}
+.card{
+ background:#111e32;border:1px solid #203957;
+ border-radius:17px;padding:17px;margin-bottom:16px;
+}
+label{
+ display:block;color:#a9bdd5;font-size:12px;
+ margin:13px 0 7px;
+}
+input,select{
+ width:100%;padding:13px;
+ background:#080d18;color:white;
+ border:1px solid #294565;border-radius:10px;
+ outline:none;
+}
+input:focus,select:focus{border-color:#299cff}
+button{
+ border:0;border-radius:10px;padding:12px;
+ color:white;background:#1689e8;
+ font-weight:bold;cursor:pointer;
+}
+.save{width:100%;margin-top:18px}
+.item{
+ display:flex;gap:12px;align-items:center;
+ background:#0b1728;border:1px solid #203957;
+ border-radius:12px;padding:10px;margin-top:10px;
+}
+.item img{
+ width:65px;height:65px;object-fit:cover;
+ border-radius:9px;background:#172b43;
+}
+.item-info{flex:1;min-width:0}
+.item-info b{font-size:13px}
+.item-info p{font-size:11px;color:#91a8c3;margin-top:5px}
+.delete{background:#a52e40;padding:9px}
+.preview{
+ width:100%;max-height:190px;object-fit:contain;
+ margin-top:12px;border-radius:10px;display:none;
+ background:#080d18;
+}
+.note{
+ font-size:12px;color:#91a8c3;
+ line-height:1.6;margin-top:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">KAIZEN<span> ADMIN</span></div>
+ <a class="back" href="index.html">← Home</a>
+</header>
+
+<section class="card">
+ <h2>⚡ Admin Dashboard</h2>
+ <p style="color:#91a8c3;font-size:13px">
+ Skin katalogini boshqarish
+ </p>
+</section>
+
+<section class="card">
+ <h2>＋ Add New Skin</h2>
+
+ <label>Skin nomi</label>
+ <input id="name" placeholder="Masalan: Glacier M416">
+
+ <label>Kategoriya</label>
+ <select id="category">
+  <option value="X-Suit">X-Suit</option>
+  <option value="Outfit">Outfit</option>
+  <option value="Weapon">Weapon</option>
+  <option value="Vehicle">Vehicle</option>
+  <option value="Other">Other</option>
+ </select>
+
+ <label>Chiqqan yili</label>
+ <select id="year">
+  <option>2018</option><option>2019</option>
+  <option>2020</option><option>2021</option>
+  <option>2022</option><option>2023</option>
+  <option>2024</option><option>2025</option>
+  <option>2026</option>
+ </select>
+
+ <label>Narxi (UC)</label>
+ <input id="price" type="number" min="0" placeholder="Masalan: 1200">
+
+ <label>Skin rasmi</label>
+ <input id="image" type="file" accept="image/*">
+
+ <img id="preview" class="preview" alt="Skin preview">
+
+ <button class="save" onclick="addSkin()">
+  ＋ ADD SKIN
+ </button>
+
+ <p class="note">
+ Rasm hajmi 1.5 MB dan oshmasin.
+ </p>
+</section>
+
+<section class="card">
+ <h2>📦 Skin Management</h2>
+ <p id="count" class="note">0 ta skin</p>
+ <div id="items"></div>
+</section>
+
+<script>
+const KEY = "kaizen_demo_skins";
+
+let skins = [];
+let selectedImage = "";
+
+try {
+ skins = JSON.parse(localStorage.getItem(KEY) || "[]");
+ if (!Array.isArray(skins)) skins = [];
+} catch(e) {
+ skins = [];
+}
+
+const imageInput = document.getElementById("image");
+const preview = document.getElementById("preview");
+
+imageInput.addEventListener("change", function(){
+ const file = this.files[0];
+ selectedImage = "";
+ preview.style.display = "none";
+
+ if(!file) return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Faqat rasm tanlang!");
+  this.value = "";
+  return;
+ }
+
+ if(file.size > 1.5 * 1024 * 1024){
+  alert("Rasm 1.5 MB dan kichik bo‘lishi kerak!");
+  this.value = "";
+  return;
+ }
+
+ const reader = new FileReader();
+
+ reader.onload = function(){
+  selectedImage = reader.result;
+  preview.src = selectedImage;
+  preview.style.display = "block";
+ };
+
+ reader.readAsDataURL(file);
+});
+
+function addSkin(){
+ const name = document.getElementById("name").value.trim();
+ const category = document.getElementById("category").value;
+ const year = document.getElementById("year").value;
+ const price = document.getElementById("price").value;
+
+ if(!name || price === "" || Number(price) < 0){
+  alert("Skin nomi va to‘g‘ri narxni kiriting!");
+  return;
+ }
+
+ const skin = {
+  id: Date.now(),
+  name,
+  category,
+  year,
+  price: Number(price),
+  image: selectedImage
+ };
+
+ skins.unshift(skin);
+
+ if(!saveData()){
+  skins.shift();
+  return;
+ }
+
+ document.getElementById("name").value = "";
+ document.getElementById("price").value = "";
+ imageInput.value = "";
+ preview.style.display = "none";
+ selectedImage = "";
+
+ render();
+ alert("Skin qo‘shildi!");
+}
+
+function saveData(){
+ try{
+  localStorage.setItem(KEY, JSON.stringify(skins));
+  return true;
+ }catch(e){
+  alert("Brauzer xotirasi to‘ldi. Kichikroq rasmdan foydalaning.");
+  return false;
+ }
+}
+
+function deleteSkin(id){
+ if(!confirm("Bu skinni o‘chirasizmi?")) return;
+
+ const old = skins;
+ skins = skins.filter(s => s.id !== id);
+
+ if(!saveData()){
+  skins = old;
+  return;
+ }
+
+ render();
+}
+
+function render(){
+ document.getElementById("count").textContent =
+  skins.length + " ta skin";
+
+ const box = document.getElementById("items");
+ box.innerHTML = "";
+
+ skins.forEach(skin => {
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const img = document.createElement("img");
+  img.alt = skin.name;
+  if(skin.image) img.src = skin.image;
+
+  const info = document.createElement("div");
+  info.className = "item-info";
+
+  const title = document.createElement("b");
+  title.textContent = skin.name;
+
+  const details = document.createElement("p");
+  details.textContent =
+   skin.category + " • " + skin.year +
+   " • " + skin.price + " UC";
+
+  const del = document.createElement("button");
+  del.className = "delete";
+  del.textContent = "Delete";
+  del.onclick = () => deleteSkin(skin.id);
+
+  info.append(title, details);
+  item.append(img, info, del);
+  box.appendChild(item);
+ });
+}
+
+render();
+</script>
+
+</body>
+</html>
