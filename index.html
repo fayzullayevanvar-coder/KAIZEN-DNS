@@ -3,306 +3,205 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <title>KAIZEN DNS</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:#080d18;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  padding-bottom:90px;
+ background:#080d18;color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
-
 header{
-  padding:22px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:22px 18px;
 }
-
-.logo{
-  font-size:24px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
+.logo{font-size:24px;font-weight:900}
 .logo span{color:#299cff}
-
 .profile{
-  background:#111e32;
-  border:1px solid #203957;
-  padding:9px 13px;
-  border-radius:12px;
-  color:#70bcff;
-  text-decoration:none;
+ background:#111e32;border:1px solid #203957;
+ padding:10px 13px;border-radius:12px;
+ color:#70bcff;
 }
-
 .container{padding:0 16px}
-
 .hero{
-  padding:26px 20px;
-  border-radius:20px;
-  background:linear-gradient(135deg,#102d50,#07101f);
-  border:1px solid #174b79;
-  margin-bottom:18px;
+ padding:25px 20px;border-radius:20px;
+ background:linear-gradient(135deg,#102d50,#07101f);
+ border:1px solid #174b79;margin-bottom:20px;
 }
-
 .hero small{color:#70bcff}
-
-.hero h1{
-  font-size:27px;
-  margin:12px 0;
-}
-
-.hero p{
-  color:#a9bdd5;
-  font-size:13px;
-  line-height:1.5;
-}
-
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{color:#a9bdd5;font-size:13px}
+.section-title{font-size:18px;margin:23px 0 12px}
 .wallet{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin:18px 0;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:15px 0;
 }
-
 .coin{
-  background:#111e32;
-  border:1px solid #203957;
-  padding:16px 7px;
-  border-radius:15px;
-  text-align:center;
+ background:#111e32;border:1px solid #203957;
+ padding:15px 7px;border-radius:15px;text-align:center;
 }
-
-.coin b{
-  display:block;
-  font-size:22px;
-  color:#38aaff;
-  margin-bottom:7px;
-}
-
-.coin small{
-  color:#9aacc4;
-  font-size:11px;
-}
-
-.section-title{
-  font-size:18px;
-  margin:24px 0 12px;
-}
-
+.coin b{display:block;font-size:21px;color:#38aaff}
+.coin small{display:block;color:#9aacc4;margin-top:7px}
 .status{
-  background:#10243a;
-  border:1px solid #1d5481;
-  border-radius:15px;
-  padding:16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
+ background:#10243a;border:1px solid #1d5481;
+ border-radius:15px;padding:16px;
+ display:flex;justify-content:space-between;align-items:center;
 }
-
-.status span{
-  color:#52b9ff;
-  font-size:12px;
-}
-
+.blue{color:#52b9ff;font-size:12px}
 .grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
 }
-
 .tile{
-  background:#111e32;
-  border:1px solid #1b3451;
-  border-radius:16px;
-  padding:19px 14px;
-  min-height:112px;
-  text-decoration:none;
-  color:#fff;
-  display:block;
-  transition:.2s;
+ display:block;width:100%;text-align:left;
+ background:#111e32;border:1px solid #1b3451;
+ border-radius:16px;padding:19px 14px;
+ min-height:112px;color:white;
+ text-decoration:none;cursor:pointer;
 }
-
-.tile:active{
-  border-color:#299cff;
-  transform:scale(.97);
-}
-
-.tile .emoji{font-size:25px}
-
-.tile h3{
-  font-size:15px;
-  margin-top:12px;
-}
-
-.tile p{
-  color:#91a8c3;
-  font-size:11px;
-  margin-top:5px;
-}
-
+.tile:active{border-color:#299cff}
+.emoji{font-size:26px}
+.tile h3{font-size:15px;margin-top:12px}
+.tile p{color:#91a8c3;font-size:11px;margin-top:5px}
 .skin{
-  background:#111e32;
-  border:1px solid #1b3451;
-  border-radius:15px;
-  padding:16px;
-  margin-bottom:11px;
+ background:#111e32;border:1px solid #1b3451;
+ border-radius:15px;padding:16px;margin-bottom:11px;
 }
-
-.skin p{
-  color:#91a8c3;
-  margin-top:7px;
-  font-size:13px;
-  line-height:1.5;
+.skin p{color:#91a8c3;font-size:13px;margin-top:7px}
+.action{
+ background:#1689e8;color:white;border:0;
+ padding:11px 16px;border-radius:9px;
+ margin-top:12px;font-weight:bold;
 }
-
-.skin button{
-  background:linear-gradient(135deg,#1689e8,#0758ad);
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:11px 16px;
-  margin-top:13px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
 footer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  background:#0c1524;
-  border-top:1px solid #203957;
-  display:flex;
-  justify-content:space-around;
-  padding:16px 5px;
-  color:#9db3cd;
-  font-size:12px;
-  z-index:10;
+ position:fixed;bottom:0;left:0;right:0;
+ background:#0c1524;border-top:1px solid #203957;
+ display:flex;justify-content:space-around;
+ padding:16px 5px;z-index:5;
 }
-
-footer a{
-  color:inherit;
-  text-decoration:none;
+footer button{
+ color:#9db3cd;background:none;border:0;
+ font-size:12px;cursor:pointer;
 }
-
-footer a:active{color:#38aaff}
-
+footer button:active{color:#38aaff}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">KAIZEN<span> DNS</span></div>
-  <a class="profile" href="catalog.html">👤 Profile</a>
+ <div class="logo">KAIZEN<span> DNS</span></div>
+ <button class="profile" onclick="showMessage('Profile hozircha demo rejimida')">
+ 👤 Profile
+ </button>
 </header>
 
 <main class="container">
 
 <section class="hero">
-  <small>PREMIUM GAMING EXPERIENCE</small>
-  <h1>Welcome to KAIZEN</h1>
-  <p>Discover your collection. Manage your inventory.</p>
+ <small>PREMIUM GAMING EXPERIENCE</small>
+ <h1>Welcome to KAIZEN</h1>
+ <p>Discover your collection. Manage your inventory.</p>
 </section>
 
 <h2 class="section-title">MY WALLET</h2>
-
 <section class="wallet">
-  <div class="coin">
-    <b>UC</b>
-    <small>0</small>
-  </div>
-
-  <div class="coin">
-    <b>AG</b>
-    <small>0</small>
-  </div>
-
-  <div class="coin">
-    <b>S</b>
-    <small>0 Serebro</small>
-  </div>
+ <div class="coin"><b>UC</b><small>0</small></div>
+ <div class="coin"><b>AG</b><small>0</small></div>
+ <div class="coin"><b>S</b><small>0 Serebro</small></div>
 </section>
 
 <h2 class="section-title">DNS CONNECTION</h2>
-
 <section class="status">
-  <div>
-    <b>KAIZEN DNS</b><br>
-    <span>Independent catalogue mode</span>
-  </div>
-  <span>● READY</span>
+ <div>
+  <b>KAIZEN DNS</b><br>
+  <span class="blue">Independent catalogue mode</span>
+ </div>
+ <span class="blue">● READY</span>
 </section>
 
 <h2 class="section-title">EXPLORE</h2>
 
 <section class="grid">
 
-  <a class="tile" href="catalog.html">
-    <div class="emoji">🎭</div>
-    <h3>Skin Catalog</h3>
-    <p>Explore collections</p>
-  </a>
+<button class="tile" onclick="openCatalog()">
+ <div class="emoji">🎭</div>
+ <h3>Skin Catalog</h3>
+ <p>Explore collections</p>
+</button>
 
-  <a class="tile" href="catalog.html">
-    <div class="emoji">🔫</div>
-    <h3>Weapon Skins</h3>
-    <p>Browse weapons</p>
-  </a>
+<button class="tile" onclick="openWeapons()">
+ <div class="emoji">🔫</div>
+ <h3>Weapon Skins</h3>
+ <p>Browse weapons</p>
+</button>
 
-  <a class="tile" href="catalog.html">
-    <div class="emoji">🏆</div>
-    <h3>Collections</h3>
-    <p>Your favorites</p>
-  </a>
+<button class="tile" onclick="openCollections()">
+ <div class="emoji">🏆</div>
+ <h3>Collections</h3>
+ <p>Your favorites</p>
+</button>
 
-  <a class="tile" href="catalog.html">
-    <div class="emoji">🎒</div>
-    <h3>Inventory</h3>
-    <p>Your saved items</p>
-  </a>
+<button class="tile" onclick="openInventory()">
+ <div class="emoji">🎒</div>
+ <h3>Inventory</h3>
+ <p>Your saved items</p>
+</button>
 
 </section>
 
 <h2 class="section-title">POPULAR COLLECTIONS</h2>
 
 <div class="skin">
-  <h3>⚡ Premium Collection</h3>
-  <p>Discover featured cosmetic items.</p>
-  <button onclick="location.href='catalog.html'">
-    Explore →
-  </button>
+ <h3>⚡ Premium Collection</h3>
+ <p>Discover featured cosmetic items.</p>
+ <button class="action" onclick="openCatalog()">Explore →</button>
 </div>
 
 <div class="skin">
-  <h3>💎 Special Collection</h3>
-  <p>Browse your favorite designs.</p>
-  <button onclick="location.href='catalog.html'">
-    Explore →
-  </button>
+ <h3>💎 Special Collection</h3>
+ <p>Browse your favorite designs.</p>
+ <button class="action" onclick="openCatalog()">Explore →</button>
 </div>
 
 </main>
 
 <footer>
-  <a href="index.html">⌂ Home</a>
-  <a href="catalog.html">▦ Catalog</a>
-  <a href="catalog.html">◈ Inventory</a>
-  <a href="catalog.html">☻ Profile</a>
+ <button onclick="goHome()">⌂ Home</button>
+ <button onclick="openCatalog()">▦ Catalog</button>
+ <button onclick="openInventory()">◈ Inventory</button>
+ <button onclick="showMessage('Profile hozircha demo rejimida')">☻ Profile</button>
 </footer>
+
+<script>
+function openCatalog(){
+ window.location.href = './catalog.html';
+}
+
+function openWeapons(){
+ window.location.href = './catalog.html?category=Weapon';
+}
+
+function openCollections(){
+ document.querySelector('.section-title:last-of-type')
+ .scrollIntoView({behavior:'smooth'});
+}
+
+function openInventory(){
+ showMessage('Inventory hozircha demo rejimida');
+}
+
+function goHome(){
+ window.location.href = './index.html';
+}
+
+function showMessage(message){
+ alert(message);
+}
+</script>
 
 </body>
 </html>
