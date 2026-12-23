@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIZEN DNS — Bulk Import</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b18;color:white;font-family:Arial,sans-serif;padding:20px}
+header{font-size:25px;font-weight:bold;color:#159bff;margin-bottom:25px}
+main{max-width:850px;margin:auto}
+.panel{background:#0b1830;border:1px solid #126bcb;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{margin-top:0}
+p{color:#a9bad4;line-height:1.5}
+input,select{width:100%;padding:13px;margin:8px 0 16px;background:#071225;color:white;border:1px solid #29476e;border-radius:9px}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:#087df5;color:white;font-size:16px;font-weight:bold;margin-top:10px}
+button:disabled{opacity:.5}
+.item{padding:12px;border-bottom:1px solid #263c5b;color:#dceaff}
+.small{font-size:13px;color:#91a8c8}
+</style>
+</head>
+<body>
+<main>
+<header>👑 KAIZEN DNS</header>
+
+<section class="panel">
+<h2>📦 Bulk Skin Import</h2>
+<p>CSV fayl va skin rasmlarini tanlang. Bir vaqtning o‘zida 100 tagacha skin import qilish mumkin.</p>
+
+<label>CSV fayl</label>
+<input type="file" id="csv" accept=".csv">
+
+<label>Skin rasmlari</label>
+<input type="file" id="images" accept="image/*" multiple>
+
+<p class="small">CSV ustunlari: name, category, year, image</p>
+<button onclick="makeTemplate()">DOWNLOAD CSV TEMPLATE</button>
+</section>
+
+<section class="panel">
+<h2>📋 Import ro‘yxati</h2>
+<div id="preview" class="small">Hozircha ma’lumot yo‘q.</div>
+<button id="importBtn" onclick="importAll()" disabled>IMPORT ALL</button>
+<p id="status" class="small"></p>
+</section>
+</main>
+
+<script>
+let skins = [];
+let imageFiles = [];
+
+document.getElementById("images").addEventListener("change", e=>{
+  imageFiles = [...e.target.files];
+});
+
+document.getElementById("csv").addEventListener("change", async e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const text = await file.text();
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines.shift().split(",").map(x=>x.trim().toLowerCase());
+
+  skins = lines.filter(Boolean).map(line=>{
+    const values = line.split(",");
+    const row = {};
+    headers.forEach((h,i)=>row[h]=(values[i]||"").trim());
+
+    return {
+      name: row.name || "",
+      category: row.category || "",
+      year: row.year || "",
+      image: row.image || ""
+    };
+  }).filter(s=>s.name && s.category && s.year);
+
+  if(skins.length > 100){
+    skins = skins.slice(0,100);
+    alert("Faqat dastlabki 100 ta skin olindi.");
+  }
+
+  showPreview();
+});
+
+function showPreview(){
+  const box = document.getElementById("preview");
+  box.innerHTML = "";
+
+  if(!skins.length){
+    box.textContent = "CSV faylda skin topilmadi.";
+    document.getElementById("importBtn").disabled = true;
+    return;
+  }
+
+  skins.forEach((s,i)=>{
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = `${i+1}. ${s.name} — ${s.category} — ${s.year}`;
+    box.appendChild(div);
+  });
+
+  document.getElementById("importBtn").disabled = false;
+}
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open("KAIZEN_SKINS",1);
+    request.onupgradeneeded = ()=>{
+      request.result.createObjectStore("skins",{keyPath:"id",autoIncrement:true});
+    };
+    request.onsuccess = ()=>resolve(request.result);
+    request.onerror = ()=>reject(request.error);
+  });
+}
+
+async function importAll(){
+  const btn = document.getElementById("importBtn");
+  const status = document.getElementById("status");
+  btn.disabled = true;
+
+  try{
+    const db = await openDB();
+    const tx = db.transaction("skins","readwrite");
+    const store = tx.objectStore("skins");
+
+    for(const skin of skins){
+      const matched = imageFiles.find(f=>
+        f.name.toLowerCase() === skin.image.toLowerCase()
+      );
+
+      store.add({
+        ...skin,
+        imageFile: matched || null,
+        addedAt: new Date().toISOString()
+      });
+    }
+
+    tx.oncomplete = ()=>{
+      status.textContent = `${skins.length} ta skin ushbu brauzerga saqlandi.`;
+      btn.disabled = false;
+    };
+
+    tx.onerror = ()=>{
+      status.textContent = "Saqlashda xatolik yuz berdi.";
+      btn.disabled = false;
+    };
+  }catch(error){
+    status.textContent = "Xatolik: " + error.message;
+    btn.disabled = false;
+  }
+}
+
+function makeTemplate(){
+  const csv = "name,category,year,image\nGlacier M416,Weapon,2018,glacier.png\nExample X-Suit,X-Suit,2022,xsuit.png";
+  const blob = new Blob([csv],{type:"text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "kaizen-skins-template.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
